@@ -5,6 +5,7 @@
 
 import { COLLECTIONS, PRODUCTS } from '../data/content.js';
 import { renderBreadcrumbs } from '../components/Breadcrumbs.js';
+import { renderProductCard, setupProductCardInteractions } from '../components/ProductCard.js';
 
 export function renderCollectionsView(queryParams = {}) {
   const activeColId = queryParams.id;
@@ -71,22 +72,7 @@ export function renderCollectionsView(queryParams = {}) {
                   Designs Featured in this Line
                 </h3>
                 <div class="products-grid-ref">
-                  ${PRODUCTS.slice(0, 3).map(p => `
-                    <article class="product-card-ref">
-                      <div class="product-card-image-ref">
-                        <img src="${p.images[0]}" alt="${p.name}">
-                        <span class="badge badge-gold" style="position: absolute; top: 12px; left: 12px;">${p.code}</span>
-                      </div>
-                      <div class="product-card-body-ref">
-                        <span class="mono-tag" style="margin-bottom: 4px;">${p.categoryName}</span>
-                        <h4 style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">${p.name}</h4>
-                        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-dark-border-subtle); padding-top: 12px; margin-top: auto;">
-                          <a href="#/product/${p.id}" class="btn-text">View &rarr;</a>
-                          <a href="#/enquiry?product=${p.code}" class="btn-pill-outline-white btn-sm">Enquire</a>
-                        </div>
-                      </div>
-                    </article>
-                  `).join('')}
+                  ${PRODUCTS.slice(0, 3).map(p => renderProductCard(p)).join('')}
                 </div>
               </div>
             </div>
@@ -123,4 +109,8 @@ export function renderCollectionsView(queryParams = {}) {
       </section>
     </div>
   `;
+}
+
+export function setupCollectionsInteractions() {
+  setupProductCardInteractions();
 }

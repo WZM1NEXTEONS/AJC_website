@@ -4,6 +4,7 @@
 
 import { PRODUCTS, CATEGORIES } from '../data/content.js';
 import { renderBreadcrumbs } from '../components/Breadcrumbs.js';
+import { renderProductCard, setupProductCardInteractions } from '../components/ProductCard.js';
 
 export function renderProductsView(queryParams = {}) {
   const activeCategory = queryParams.category || 'all';
@@ -87,33 +88,7 @@ export function renderProductsView(queryParams = {}) {
           <!-- Product Cards Grid -->
           ${filtered.length > 0 ? `
             <div class="products-grid-ref">
-              ${filtered.map(product => `
-                <article class="product-card-ref">
-                  <div class="product-card-image-ref">
-                    <img src="${product.images[0]}" alt="${product.name} Gold Design" loading="lazy">
-                    <span class="badge badge-gold" style="position: absolute; top: 12px; left: 12px;">
-                      ${product.code}
-                    </span>
-                  </div>
-                  <div class="product-card-body-ref">
-                    <span class="mono-tag" style="margin-bottom: 4px;">${product.categoryName}</span>
-                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-bottom: 6px;">
-                      ${product.name}
-                    </h3>
-                    <p style="font-size: 0.84rem; color: #8E8E8E; line-height: 1.5; margin-bottom: 16px; flex: 1;">
-                      ${product.description.slice(0, 105)}...
-                    </p>
-                    <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-dark-border-subtle); padding-top: 14px;">
-                      <a href="#/product/${product.id}" class="btn-text">
-                        View Product &rarr;
-                      </a>
-                      <a href="#/enquiry?product=${product.code}&category=${encodeURIComponent(product.categoryName)}&name=${encodeURIComponent(product.name)}" class="btn-pill-outline-white btn-sm">
-                        Enquire
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              `).join('')}
+              ${filtered.map(product => renderProductCard(product)).join('')}
             </div>
           ` : `
             <div style="text-align: center; padding: 64px 20px; background-color: var(--color-dark-card); border: 1px dashed var(--color-dark-border); border-radius: 8px;">
@@ -138,4 +113,7 @@ export function setupProductsViewInteractions() {
       window.location.hash = `${basePath}?${params.toString()}`;
     });
   }
+
+  // Initialize product card interactions (full surface click & keyboard nav)
+  setupProductCardInteractions();
 }

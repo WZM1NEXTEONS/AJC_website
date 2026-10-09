@@ -85,6 +85,10 @@ export function renderHomeView() {
           <div class="ref-hero-grid">
             <!-- Left Column: Editorial B2B Jewellery Manufacturing Positioning -->
             <div class="ref-hero-text-block">
+              <!-- Live Market Pill: compact horizontal capsule positioned immediately above eyebrow -->
+              <div class="hero-market-pill-wrapper">
+                ${renderMarketPill()}
+              </div>
               <span class="mono-tag" style="color: #6C5432; font-weight: 600; letter-spacing: 0.1em;">
                 JEWELLERY MANUFACTURING &amp; WHOLESALE B2B SUPPLY
               </span>
@@ -133,11 +137,6 @@ export function renderHomeView() {
               </div>
             </div>
           </div>
-
-          <!-- Hero Market Pill: thin investor signal, below grid, centred -->
-          <div class="hero-market-pill-row">
-            ${renderMarketPill()}
-          </div>
         </div>
       </section>
 
@@ -162,15 +161,17 @@ export function renderHomeView() {
 
           <div class="categories-grid-ref">
             ${CATEGORIES.map(cat => `
-              <article class="category-card-ref">
-                <div class="category-card-image-ref">
+              <article class="category-card-ref" data-category-url="#/products?category=${cat.slug}" tabindex="0" role="article" aria-label="${cat.name} category">
+                <a href="#/products?category=${cat.slug}" class="category-card-image-ref" tabindex="-1" aria-hidden="true">
                   <img src="${cat.image}" alt="${cat.name} Gold Jewellery Category" loading="lazy">
-                </div>
+                </a>
                 <div class="category-card-content-ref">
-                  <span class="mono-tag" style="margin-bottom: 4px;">CATEGORY</span>
-                  <h3 class="category-card-title-ref">${cat.name}</h3>
+                  <span class="mono-tag">CATEGORY</span>
+                  <h3 class="category-card-title-ref">
+                    <a href="#/products?category=${cat.slug}" style="color: inherit; text-decoration: none;">${cat.name}</a>
+                  </h3>
                   <p class="category-card-desc-ref">${cat.description}</p>
-                  <a href="#/products?category=${cat.slug}" class="btn-text" style="align-self: flex-start; margin-top: auto;" aria-label="Explore ${cat.name} category">
+                  <a href="#/products?category=${cat.slug}" class="btn-text" aria-label="Explore ${cat.name} category">
                     Explore ${cat.name} &rarr;
                   </a>
                 </div>
@@ -492,4 +493,22 @@ export function setupHomeInteractions() {
 
   // At a Glance — manufacturing credibility carousel
   setupAtAGlanceCarousel();
+
+  // Category Cards — whole card click navigation
+  document.querySelectorAll('.category-card-ref').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) {
+        const url = card.getAttribute('data-category-url');
+        if (url) window.location.hash = url;
+      }
+    });
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        const url = card.getAttribute('data-category-url');
+        if (url) window.location.hash = url;
+      }
+    });
+  });
 }
+

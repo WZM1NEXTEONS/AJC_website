@@ -25,31 +25,33 @@ export function renderMarketPill() {
     <a href="#/investors"
        id="market-pill-link"
        class="market-pill"
+       title="Simulated Demo · Not real AJC market data · Click to view Investor Relations"
        aria-label="AJC Market Signal — simulated demo values, not real AJC market data. Click to view Investor Relations.">
       <span class="market-pill-live-dot" aria-hidden="true"></span>
       <span class="market-pill-label">LIVE MARKET</span>
       <span class="market-pill-divider" aria-hidden="true"></span>
       <span class="market-pill-symbol">AJC</span>
-      <span class="market-pill-price" id="market-pill-price">&#8377;1,245.60</span>
-      <span class="market-pill-change up" id="market-pill-change">&#9650; +1.50%</span>
+      <span class="market-pill-price" id="market-pill-price">&#8377;1,249.20</span>
+      <span class="market-pill-change up" id="market-pill-change">&#9650; +1.79%</span>
+      <span class="market-pill-divider market-pill-divider-secondary" aria-hidden="true"></span>
       <span class="market-pill-status">MARKET OPEN</span>
-      <span class="market-pill-disclaimer">Demo &middot; Not real AJC data</span>
+      <span class="market-pill-disclaimer">Demo</span>
     </a>
   `;
 }
 
 /**
  * setupMarketPillDemo
- * Rotates through a small set of simulated values every ~6 seconds.
- * Uses a subtle opacity fade on the changing numbers.
+ * Rotates through simulated demo values every 6 seconds (5-8s interval).
+ * Uses a subtle opacity fade on changing numbers without layout shifting.
  * Pauses on hover/focus. Respects prefers-reduced-motion.
  */
 export function setupMarketPillDemo() {
   const demoData = [
-    { price: '\u20b91,245.60', change: '\u25b2 +1.50%', dir: 'up' },
     { price: '\u20b91,249.20', change: '\u25b2 +1.79%', dir: 'up' },
-    { price: '\u20b91,241.80', change: '\u25b2 +1.19%', dir: 'up' },
-    { price: '\u20b91,247.10', change: '\u25b2 +1.62%', dir: 'up' }
+    { price: '\u20b91,241.80', change: '\u25bc \u22120.60%', dir: 'down' },
+    { price: '\u20b91,247.10', change: '\u25b2 +0.42%', dir: 'up' },
+    { price: '\u20b91,245.60', change: '\u25b2 +1.50%', dir: 'up' }
   ];
 
   const priceEl  = document.getElementById('market-pill-price');
@@ -62,8 +64,8 @@ export function setupMarketPillDemo() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let idx      = 0;
-  const TICK   = 6200;   // ms between value changes
-  const FADE   = 220;    // ms fade duration (must match CSS transition)
+  const TICK   = 6000;   // ms between value changes (every 5-8 seconds)
+  const FADE   = 220;    // ms fade duration (matches CSS transition)
 
   function tick() {
     idx = (idx + 1) % demoData.length;

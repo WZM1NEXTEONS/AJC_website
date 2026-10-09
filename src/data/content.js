@@ -207,7 +207,7 @@ export const CATEGORIES = [
     name: "Name Jewellery",
     slug: "name-jewellery",
     description: "Bespoke typographic and custom CAD monogram nameplate jewellery in fine gold.",
-    image: "/images/hero_gold_craft.jpg",
+    image: "/images/category_necklaces.jpg",
     count: 15
   }
 ];
@@ -268,7 +268,7 @@ export const PRODUCTS = [
     category: "rings",
     categoryName: "Rings",
     collection: "mens-collection",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/hero_featured_ring.jpg", "/images/category_bangles.jpg"],
     description: "Solid-cast gold signet featuring recessed textural micro-facets and a comfortable tapered comfort-fit shank. Manufactured with calibrated density to eliminate internal porosity.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Vacuum Investment Casting & Hand Lap Finishing" },
@@ -286,7 +286,7 @@ export const PRODUCTS = [
     category: "earrings",
     categoryName: "Earrings",
     collection: "featured-collections",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_earrings.jpg", "/images/hero_featured_ring.jpg"],
     description: "Lightweight articulated drop earrings combining CAD structural frame with hand-detailed openwork lace. Engineered for maximum retail visual presence with balanced earlobe comfort.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Precision Casting with Wire Link Assembly" },
@@ -303,7 +303,7 @@ export const PRODUCTS = [
     category: "necklaces",
     categoryName: "Necklaces",
     collection: "featured-collections",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_necklaces.jpg", "/images/hero_featured_ring.jpg"],
     description: "Modular linked necklace featuring interlocking floral cassettes. Each element is individually finished prior to hinge assembly, providing a smooth, supple drape against the collar.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Modular Link Casting & Hand Assembly" },
@@ -320,7 +320,7 @@ export const PRODUCTS = [
     category: "bracelets",
     categoryName: "Bracelets",
     collection: "new-designs",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/category_bracelets.jpg", "/images/category_bangles.jpg"],
     description: "Contemporary gold bracelet composed of rhythmic faceted links. Precision-machined hinge pins provide smooth wrist contouring without pinching or excessive lateral play.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "CAD Engineered Casting & Pinning" },
@@ -337,7 +337,7 @@ export const PRODUCTS = [
     category: "bangles",
     categoryName: "Bangles",
     collection: "featured-collections",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/category_bangles.jpg", "/images/category_bracelets.jpg"],
     description: "Fluted gold bangle manufactured with consistent wall cross-section and micro-ribbed radial bands. Calibrated for stackable wear and structural dent resistance.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Controlled Wall Investment Casting" },
@@ -354,7 +354,7 @@ export const PRODUCTS = [
     category: "anklets",
     categoryName: "Anklets",
     collection: "other-collections",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_anklets.jpg", "/images/category_bracelets.jpg"],
     description: "Durable chain anklet featuring alternating spherical bead accents and solid jump links. Engineered with reinforced end rings for daily resilience.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Chain Assembly with Precision Cast Beads" },
@@ -371,7 +371,7 @@ export const PRODUCTS = [
     category: "nose-pins",
     categoryName: "Nose Pins",
     collection: "new-designs",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/category_nosepins.jpg", "/images/category_earrings.jpg"],
     description: "Delicate gold floral nose ornament fitted with an ergonomic curved stem. Micro-cast with microscopic petal definition and comfortable rounded wire termination.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Micro-Investment Casting & Hand Lap" },
@@ -388,7 +388,7 @@ export const PRODUCTS = [
     category: "name-jewellery",
     categoryName: "Name Jewellery",
     collection: "name-jewellery-collection",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_necklaces.jpg", "/images/hero_featured_ring.jpg"],
     description: "In-house custom CAD script pendant engineered for structural rigidity across delicate letterforms. Complete with reinforced dual jump loops for chain integration.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Digital CAD Design & Precision Laser Casting" },
@@ -405,7 +405,7 @@ export const PRODUCTS = [
     category: "rings",
     categoryName: "Rings",
     collection: "new-designs",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/hero_featured_ring.jpg", "/images/category_bangles.jpg"],
     description: "Curved dome cocktail ring featuring precision-drilled stone seats and smooth internal hollow cavity designed for optimal gold distribution.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "CAD Cavity Optimization & Vacuum Casting" },
@@ -422,7 +422,7 @@ export const PRODUCTS = [
     category: "earrings",
     categoryName: "Earrings",
     collection: "mens-collection",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_earrings.jpg", "/images/hero_featured_ring.jpg"],
     description: "Tapered crescent gold hoops with mirror-finished interior and subtle brushed outer profile. Balanced click-latch closure tested for repeat retail usage.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Hollow-Form Investment Casting" },
@@ -439,7 +439,7 @@ export const PRODUCTS = [
     category: "necklaces",
     categoryName: "Necklaces",
     collection: "featured-collections",
-    images: ["/images/hero_gold_craft.jpg", "/images/hero_featured_ring.jpg"],
+    images: ["/images/category_necklaces.jpg", "/images/category_earrings.jpg"],
     description: "Traditional medallion necklace with concentric filigree rings and scalloped outer edge. Crafted with consistent link spacing for seamless drape.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Filigree Die Casting & Bench Assembly" },
@@ -456,7 +456,7 @@ export const PRODUCTS = [
     category: "bangles",
     categoryName: "Bangles",
     collection: "new-designs",
-    images: ["/images/hero_featured_ring.jpg", "/images/hero_gold_craft.jpg"],
+    images: ["/images/category_bangles.jpg", "/images/category_bracelets.jpg"],
     description: "Solid round profile bangle with diamond-cut guilloche repeating geometry. Enhanced refractive brilliance engineered through precise machining angles.",
     verifiedAttributes: [
       { label: "Manufacturing Method", value: "Rotary Diamond Cut & Precision Cast Core" },

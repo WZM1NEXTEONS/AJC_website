@@ -12,7 +12,8 @@ import { renderDocumentModal, setupDocumentModalListeners } from './components/D
 import { renderHomeView, setupHomeInteractions } from './views/HomeView.js';
 import { renderProductsView, setupProductsViewInteractions } from './views/ProductsView.js';
 import { renderProductDetailView, setupProductDetailInteractions } from './views/ProductDetailView.js';
-import { renderCollectionsView } from './views/CollectionsView.js';
+import { renderCollectionsView, setupCollectionsInteractions } from './views/CollectionsView.js';
+import { setupProductCardInteractions } from './components/ProductCard.js';
 import { renderManufacturingView } from './views/ManufacturingView.js';
 import { renderAboutView } from './views/AboutView.js';
 import { renderInvestorsView, setupInvestorInteractions } from './views/InvestorsView.js';
@@ -108,6 +109,7 @@ function render() {
     setupProductDetailInteractions();
   } else if (path === '/collections') {
     pageContent.innerHTML = renderCollectionsView(params);
+    setupCollectionsInteractions();
   } else if (path === '/manufacturing') {
     pageContent.innerHTML = renderManufacturingView(params);
   } else if (path === '/about') {
@@ -185,6 +187,9 @@ function setupGlobalInteractions() {
   // Setup modal handlers
   setupSearchInteractions();
   setupDocumentModalListeners();
+
+  // Initialize all product cards in current document
+  setupProductCardInteractions();
 }
 
 // Router Event Listeners

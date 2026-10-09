@@ -4,6 +4,7 @@
 
 import { PRODUCTS, COMPANY_INFO } from '../data/content.js';
 import { renderBreadcrumbs } from '../components/Breadcrumbs.js';
+import { renderProductCard, setupProductCardInteractions } from '../components/ProductCard.js';
 
 export function renderProductDetailView(productId) {
   const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
@@ -129,26 +130,7 @@ export function renderProductDetailView(productId) {
               </div>
 
               <div class="products-grid-ref">
-                ${relatedProducts.map(rel => `
-                  <article class="product-card-ref">
-                    <div class="product-card-image-ref">
-                      <img src="${rel.images[0]}" alt="${rel.name}" loading="lazy">
-                      <span class="badge badge-gold" style="position: absolute; top: 12px; left: 12px;">
-                        ${rel.code}
-                      </span>
-                    </div>
-                    <div class="product-card-body-ref">
-                      <span class="mono-tag" style="margin-bottom: 4px;">${rel.categoryName}</span>
-                      <h3 style="font-size: 1.2rem; font-weight: 700; color: #FFFFFF; margin-bottom: 6px;">${rel.name}</h3>
-                      <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--color-dark-border-subtle); padding-top: 12px; margin-top: auto;">
-                        <a href="#/product/${rel.id}" class="btn-text">View &rarr;</a>
-                        <a href="#/enquiry?product=${rel.code}&category=${encodeURIComponent(rel.categoryName)}&name=${encodeURIComponent(rel.name)}" class="btn-pill-outline-white btn-sm">
-                          Enquire
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                `).join('')}
+                ${relatedProducts.map(rel => renderProductCard(rel)).join('')}
               </div>
             </div>
           ` : ''}
@@ -176,4 +158,7 @@ export function setupProductDetailInteractions() {
       }
     });
   });
+
+  // Initialize product card interactions for complementary designs
+  setupProductCardInteractions();
 }

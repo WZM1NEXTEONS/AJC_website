@@ -702,7 +702,7 @@ ol {
 .hero-market-pill-wrapper {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: -6px;
   width: 100%;
 }

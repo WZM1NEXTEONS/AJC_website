@@ -15,37 +15,50 @@
 
 export function renderAtAGlance() {
   const points = [
-    { metric: "15,000 sq ft", label: "Manufacturing Facility" },
-    { metric: "~100",         label: "Skilled Employees"       },
-    { metric: "In-house",     label: "CAD & Design Capabilities" },
-    { metric: "Multi-stage",  label: "Quality Inspection"       }
+    {
+      title: "In-house CAD & Design",
+      desc: "Design and development capabilities",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+    },
+    {
+      title: "15,000 sq ft Facility",
+      desc: "Manufacturing facility in Malappuram",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 7v14M21 7v14M6 11h3M6 15h3M15 11h3M15 15h3M9 3l3 4h-6z"/></svg>`
+    },
+    {
+      title: "~100 Skilled Employees",
+      desc: "A team supporting jewellery production",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    },
+    {
+      title: "Multi-stage Quality Inspection",
+      desc: "Quality checks throughout production",
+      icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`
+    }
   ];
 
   // Helper to render one proof-point sequence
   const renderSequence = () => `
     <div class="glance-sequence-segment">
-      <div class="glance-tag-item">
-        <span class="glance-dot" aria-hidden="true"></span>
-        <span class="glance-eyebrow">AJC AT A GLANCE</span>
-      </div>
-      <span class="glance-separator-dot" aria-hidden="true">&middot;</span>
-
       ${points.map(pt => `
-        <div class="glance-marquee-item">
-          <span class="glance-item-value">${pt.metric}</span>
-          <span class="glance-item-label">${pt.label}</span>
+        <div class="glance-figma-item">
+          <div class="glance-figma-icon">${pt.icon}</div>
+          <div class="glance-figma-text">
+            <span class="glance-figma-title">${pt.title}</span>
+            <span class="glance-figma-desc">${pt.desc}</span>
+          </div>
         </div>
-        <span class="glance-separator-dot" aria-hidden="true">&middot;</span>
+        <div class="glance-figma-divider" aria-hidden="true"></div>
       `).join('')}
     </div>
   `;
 
   return `
-    <section class="section-at-a-glance" id="ajc-glance-section" aria-label="AJC Manufacturing Credibility and Capabilities">
+    <section class="section-at-a-glance figma-trust-strip" id="ajc-glance-section" aria-label="AJC Manufacturing Credibility and Capabilities">
       <a href="#/manufacturing"
          class="at-a-glance-link"
          id="ajc-glance-link"
-         aria-label="AJC at a Glance: 15,000 sq ft manufacturing facility, ~100 skilled employees, in-house CAD and design capabilities, multi-stage quality inspection. Click to view Manufacturing Overview.">
+         aria-label="AJC at a Glance: In-house CAD & Design, 15,000 sq ft facility in Malappuram, ~100 skilled employees, multi-stage quality inspection. Click to view Manufacturing Overview.">
 
         <!-- DESKTOP / TABLET CONTINUOUS MARQUEE -->
         <div class="glance-marquee-container" id="ajc-glance-marquee">
@@ -65,17 +78,15 @@ export function renderAtAGlance() {
 
         <!-- MOBILE COMPACT SINGLE-ITEM CAROUSEL (≤ 640px) -->
         <div class="glance-mobile-carousel" id="ajc-glance-mobile">
-          <div class="glance-mobile-top">
-            <span class="glance-dot" aria-hidden="true"></span>
-            <span class="glance-eyebrow">AJC AT A GLANCE</span>
-          </div>
           <div class="glance-mobile-cards" id="ajc-glance-mobile-cards">
             ${points.map((pt, i) => `
               <div class="glance-mobile-slide${i === 0 ? ' active' : ''}"
                    data-mobile-index="${i}">
-                <span class="glance-mobile-val">${pt.metric}</span>
-                <span class="glance-mobile-sep" aria-hidden="true">&middot;</span>
-                <span class="glance-mobile-lbl">${pt.label}</span>
+                <div class="glance-figma-icon">${pt.icon}</div>
+                <div class="glance-figma-text">
+                  <span class="glance-figma-title">${pt.title}</span>
+                  <span class="glance-figma-desc">${pt.desc}</span>
+                </div>
               </div>
             `).join('')}
           </div>

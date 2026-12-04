@@ -26,7 +26,9 @@ export function renderProductCard(product, options = {}) {
   const {
     showDescription = true,
     showBadge = true,
-    extraClass = ''
+    extraClass = '',
+    variant = 'default',
+    badgeText = 'Bestseller'
   } = options;
 
   const detailUrl = `#/product/${product.id}`;
@@ -37,6 +39,53 @@ export function renderProductCard(product, options = {}) {
   });
   const enquiryUrl = `#/enquiry?${enquiryParams.toString()}`;
   const primaryImage = (product.images && product.images[0]) || '/images/hero_featured_ring.jpg';
+
+  if (variant === 'figma-approved') {
+    return `
+      <article class="product-card-figma ${extraClass}" 
+               data-product-id="${product.id}" 
+               data-detail-url="${detailUrl}"
+               tabindex="0"
+               role="article"
+               aria-label="${product.name} (${product.code || ''})">
+        <div class="product-card-figma-header">
+          <span class="product-card-figma-badge">${badgeText}</span>
+        </div>
+
+        <a href="${detailUrl}" class="product-card-figma-media" tabindex="-1" aria-hidden="true">
+          <img src="${primaryImage}" 
+               alt="${product.name} - ${product.categoryName || 'Gold Jewellery'}" 
+               loading="lazy" 
+               class="product-card-figma-img">
+        </a>
+
+        <div class="product-card-figma-content">
+          <div class="product-card-figma-meta">
+            <span class="product-card-figma-category">${product.categoryName || 'Fine Jewellery'}</span>
+            <h3 class="product-card-figma-title">
+              <a href="${detailUrl}">${product.name}</a>
+            </h3>
+            ${showDescription && product.description ? `
+              <p class="product-card-figma-desc">${product.description}</p>
+            ` : ''}
+          </div>
+
+          <div class="product-card-figma-actions">
+            <a href="${detailUrl}" class="btn-figma-view" aria-label="View ${product.name} details">
+              View Product
+            </a>
+            <a href="${enquiryUrl}" 
+               class="btn-figma-enquire" 
+               data-prevent-card-nav="true"
+               onclick="event.stopPropagation();"
+               aria-label="Enquire about ${product.name}">
+              Enquire
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
 
   return `
     <article class="product-card-ref ${extraClass}" 

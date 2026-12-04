@@ -51,8 +51,8 @@ function updateDocumentTitle(path, params) {
     const id = path.replace('/product/', '');
     const p = PRODUCTS.find(prod => prod.id === id);
     document.title = p ? `${p.name} (${p.code}) | ${baseTitle}` : `Product Detail | ${baseTitle}`;
-  } else if (path === '/collections') {
-    document.title = `Editorial Collections | ${baseTitle}`;
+  } else if (path === '/collections' || path === '/category' || path === '/categories') {
+    document.title = `Collections & Design Series | ${baseTitle}`;
   } else if (path === '/manufacturing') {
     document.title = `Manufacturing Infrastructure & Facilities | ${baseTitle}`;
   } else if (path === '/about') {
@@ -107,7 +107,7 @@ function render() {
     const productId = path.replace('/product/', '');
     pageContent.innerHTML = renderProductDetailView(productId);
     setupProductDetailInteractions();
-  } else if (path === '/collections') {
+  } else if (path === '/collections' || path === '/category' || path === '/categories') {
     pageContent.innerHTML = renderCollectionsView(params);
     setupCollectionsInteractions();
   } else if (path === '/manufacturing') {

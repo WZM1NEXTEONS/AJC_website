@@ -1,51 +1,46 @@
 /**
  * Collections & Design Series View - AJC Jewel Manufacturers Limited
- * Exact implementation of the approved luxury cream & gold editorial UI design.
+ * Matches the uploaded Products / Collections editorial design.
  */
+
+import { openProductDialog } from '../components/ProductModal.js';
 
 export function renderCollectionsView(queryParams = {}) {
   return `
     <div class="page-collections-editorial">
-      <!-- 01 HERO SECTION -->
-      <section class="col-hero-section" aria-label="Collections and Design Series Introduction">
-        <div class="container">
-          <div class="col-hero-container">
-            <!-- Left Hero Content -->
-            <div class="col-hero-left">
-              <h1 class="col-hero-title">
-                Collections &amp;
-                <span>Design Series</span>
-              </h1>
-              <p class="col-hero-desc">
-                Explore AJC's jewellery collections, bringing together distinct designs and manufacturing expertise to support your retail assortment.
-              </p>
-              <div class="col-hero-action">
-                <a href="#/enquiry?type=wholesale" class="btn-col-hero">
-                  Start a Business Enquiry
-                </a>
-              </div>
-              <div class="col-hero-meta">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 21h18M3 7v14M21 7v14M6 11h3M6 15h3M15 11h3M15 15h3M9 3l3 4h-6z"/>
-                </svg>
-                <div>
-                  <strong style="color: #38322A; font-weight: 600;">AJC Jewel Manufacturers Limited</strong>
-                  <div style="font-size: 0.73rem; color: #8A8175;">Public Company Limited by Shares • CIN: U93090KL2018PLC052621</div>
-                </div>
-              </div>
+      <!-- 01 FULL-BLEED HERO SECTION -->
+      <section class="col-hero-section col-hero-fullbleed" aria-label="Collections and Design Series Introduction">
+        <img src="/images/collections_hero_banner.jpg"
+             alt="Collections and Design Series — Fine gold jewellery"
+             class="col-hero-bg-img"
+             loading="eager">
+        <div class="col-hero-scrim" aria-hidden="true"></div>
+        <div class="container col-hero-container">
+          <div class="col-hero-left">
+            <h1 class="col-hero-title">
+              Collections &amp;
+              <span>Design Series</span>
+            </h1>
+            <p class="col-hero-desc">
+              Explore AJC's jewellery collections, bringing together distinct designs and manufacturing expertise to support your retail assortment.
+            </p>
+            <div class="col-hero-action">
+              <a href="#/enquiry?type=wholesale" class="btn-col-hero">
+                Start a Business Enquiry
+              </a>
             </div>
-
-            <!-- Right Hero Media -->
-            <div class="col-hero-right">
-              <div class="col-hero-img-wrap">
-                <img src="/images/design_hero_loupe.jpg" 
-                     alt="Woman inspecting fine gold jewellery with magnifying loupe" 
-                     class="col-hero-img" 
-                     loading="eager">
+            <div class="col-hero-meta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              <div>
+                <strong>AJC Jewel Manufacturers Limited</strong>
+                <div class="col-hero-meta-sub">Public Company &middot; <a href="#/investors">Investor relations &rarr;</a></div>
               </div>
             </div>
           </div>
         </div>
+        <div class="col-hero-bottom-fade" aria-hidden="true"></div>
       </section>
 
       <!-- 02 FEATURED COLLECTIONS -->
@@ -65,7 +60,7 @@ export function renderCollectionsView(queryParams = {}) {
 
           <div class="col-tri-grid">
             <!-- Left Editorial Banner -->
-            <article class="col-editorial-card" style="background-image: url('/images/design_featured_banner.jpg');">
+            <article class="col-editorial-card" style="background-image: url('/FigmaImages/image_14.png');">
               <div class="col-editorial-content">
                 <p class="col-editorial-text">
                   Explore selected designs from AJC's jewellery range to find styles suited to your retail assortment.
@@ -79,7 +74,7 @@ export function renderCollectionsView(queryParams = {}) {
             <!-- Product Card 1 -->
             <a href="#/product/AJC-ER-204" class="col-product-card" aria-label="View Mesi amro Earrings details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_prod_earring.jpg" alt="Mesi amro Earrings" class="col-product-img" loading="lazy">
+                <img src="/FigmaImages/image_11.png" alt="Mesi amro Earrings" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Earrings</span>
@@ -90,7 +85,7 @@ export function renderCollectionsView(queryParams = {}) {
             <!-- Product Card 2 -->
             <a href="#/product/AJC-RN-101" class="col-product-card" aria-label="View Altro Almer Rings details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_prod_ring.jpg" alt="Altro Almer Rings" class="col-product-img" loading="lazy">
+                <img src="/images/figma_cat_ring.png" alt="Altro Almer Rings" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Rings</span>
@@ -118,9 +113,9 @@ export function renderCollectionsView(queryParams = {}) {
 
           <div class="col-tri-grid reversed">
             <!-- Product Card 1 -->
-            <a href="#/product/AJC-BG-515" class="col-product-card" aria-label="View Mesi amro Bangles details">
+            <a href="#/product/AJC-BG-515" class="col-product-card" aria-label="View Mesi amro Earrings bangles details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_prod_bangle.jpg" alt="Mesi amro Bangles" class="col-product-img" loading="lazy">
+                <img src="/FigmaImages/image_08.png" alt="Mesi amro Bangles" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Bangles</span>
@@ -129,9 +124,9 @@ export function renderCollectionsView(queryParams = {}) {
             </a>
 
             <!-- Product Card 2 -->
-            <a href="#/product/AJC-BR-412" class="col-product-card" aria-label="View Mesi amro Bracelets details">
+            <a href="#/product/AJC-BR-412" class="col-product-card" aria-label="View Mesi amro Earrings bracelets details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_prod_bracelet.jpg" alt="Mesi amro Bracelets" class="col-product-img" loading="lazy">
+                <img src="/images/col_charm_bracelet.jpg" alt="Mesi amro Bracelets" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Bracelets</span>
@@ -140,7 +135,7 @@ export function renderCollectionsView(queryParams = {}) {
             </a>
 
             <!-- Right Editorial Banner -->
-            <article class="col-editorial-card" style="background-image: url('/images/design_whatsnew_banner.jpg');">
+            <article class="col-editorial-card" style="background-image: url('/images/figma_col_new.png');">
               <div class="col-editorial-content">
                 <p class="col-editorial-text">
                   Explore new additions to the range and find designs to consider for your next wholesale selection.
@@ -154,39 +149,7 @@ export function renderCollectionsView(queryParams = {}) {
         </div>
       </section>
 
-      <!-- 04 FROM JEWELLERY DESIGNS TO MANUFACTURING (SPLIT BANNER) -->
-      <section class="col-mfg-feature" aria-label="Jewellery Designs to Manufacturing Bridge">
-        <div class="container">
-          <div class="col-mfg-grid">
-            <!-- Left: Goldsmith Workbench Photography -->
-            <div class="col-mfg-photo-wrap">
-              <img src="/images/design_mfg_bench.jpg" 
-                   alt="Artisan jeweler at workbench setting gemstones and crafting jewellery" 
-                   class="col-mfg-photo" 
-                   loading="lazy">
-            </div>
-
-            <!-- Right: Content Showcase with Floating Necklace -->
-            <div class="col-mfg-content-box">
-              <h2 class="col-mfg-headline">
-                From Jewellery Designs to<br>Manufacturing
-              </h2>
-              <img src="/images/design_mfg_necklace.png" 
-                   alt="Amethyst and diamond fine collar necklace manufactured by AJC" 
-                   class="col-mfg-necklace-img" 
-                   loading="lazy">
-              <p class="col-mfg-paragraph">
-                AJC brings jewellery design and manufacturing together to support wholesale sourcing. Discuss your product requirements and explore the possibilities with our team.
-              </p>
-              <a href="#/enquiry?type=custom" class="btn-col-dark-pill">
-                Discuss Your Requirements
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05 NAME JEWELLERY -->
+      <!-- 04 NAME JEWELLERY -->
       <section class="col-content-section" id="name-jewellery" aria-label="Name Jewellery Collection">
         <div class="container">
           <div class="col-section-header">
@@ -203,7 +166,7 @@ export function renderCollectionsView(queryParams = {}) {
 
           <div class="col-tri-grid">
             <!-- Left Editorial Banner -->
-            <article class="col-editorial-card" style="background-image: url('/images/design_name_banner.jpg');">
+            <article class="col-editorial-card" style="background-image: url('/FigmaImages/image_15.png');">
               <div class="col-editorial-content">
                 <p class="col-editorial-text">
                   Explore name jewellery designs created around personalised lettering and individual expression
@@ -215,20 +178,20 @@ export function renderCollectionsView(queryParams = {}) {
             </article>
 
             <!-- Product Card 1 -->
-            <a href="#/product/AJC-NK-308" class="col-product-card" aria-label="View Filigree Heart Name Pendant">
+            <a href="#/product/AJC-NJ-805" class="col-product-card" aria-label="View Name Necklace details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_name_heart.jpg" alt="Filigree Heart Name Pendant" class="col-product-img" loading="lazy">
+                <img src="/images/col_heart_pendant.jpg" alt="Filigree Heart Name Necklace" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
-                <span class="col-product-category">Name Pendant</span>
+                <span class="col-product-category">Name Necklace</span>
                 <h3 class="col-product-name">Mesi amro Earrings</h3>
               </div>
             </a>
 
             <!-- Product Card 2 -->
-            <a href="#/product/AJC-NK-308" class="col-product-card" aria-label="View Starburst Compass Name Pendant">
+            <a href="#/product/AJC-NJ-805" class="col-product-card" aria-label="View Name Pendant details">
               <div class="col-product-img-wrap">
-                <img src="/images/design_name_star.jpg" alt="Starburst Compass Name Pendant" class="col-product-img" loading="lazy">
+                <img src="/images/pdt_geometric_pendant.png" alt="Geometric Name Pendant" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Name Pendant</span>
@@ -239,7 +202,7 @@ export function renderCollectionsView(queryParams = {}) {
         </div>
       </section>
 
-      <!-- 06 OTHER COLLECTIONS -->
+      <!-- 05 OTHER COLLECTIONS -->
       <section class="col-content-section" id="other-collections" aria-label="Other Collections">
         <div class="container">
           <div class="col-section-header">
@@ -251,14 +214,14 @@ export function renderCollectionsView(queryParams = {}) {
                 Other <em>Collections</em>
               </h2>
             </div>
-            <a href="#/products" class="btn-col-view-all">View All</a>
+            <a href="#/products?view=catalogue" class="btn-col-view-all">View All</a>
           </div>
 
           <div class="col-tri-grid reversed">
             <!-- Product Card 1 -->
             <a href="#/product/AJC-RN-101" class="col-product-card" aria-label="View Royal Floral Wings Ring">
               <div class="col-product-img-wrap">
-                <img src="/images/design_other_ring.jpg" alt="Royal Floral Wings Ring" class="col-product-img" loading="lazy">
+                <img src="/images/col_royal_ring.jpg" alt="Royal Floral Wings" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Rings</span>
@@ -269,7 +232,7 @@ export function renderCollectionsView(queryParams = {}) {
             <!-- Product Card 2 -->
             <a href="#/product/AJC-NK-308" class="col-product-card" aria-label="View Sparkle Crown Pendant">
               <div class="col-product-img-wrap">
-                <img src="/images/design_other_pendant.jpg" alt="Sparkle Crown Pendant" class="col-product-img" loading="lazy">
+                <img src="/images/col_crown_pendant.jpg" alt="Sparkle Crown Pendant" class="col-product-img" loading="lazy">
               </div>
               <div class="col-product-meta">
                 <span class="col-product-category">Pendants</span>
@@ -278,16 +241,46 @@ export function renderCollectionsView(queryParams = {}) {
             </a>
 
             <!-- Right Editorial Banner -->
-            <article class="col-editorial-card" style="background-image: url('/images/design_other_banner.jpg');">
+            <article class="col-editorial-card" style="background-image: url('/images/col_other_banner_clean.jpg');">
               <div class="col-editorial-content">
                 <p class="col-editorial-text">
                   Browse additional designs across AJC's jewellery range. Connect with our team to identify products that align with your retail assortment and wholesale requirements.
                 </p>
-                <a href="#/products" class="btn-col-pill-white">
+                <a href="#/products?view=catalogue" class="btn-col-pill-white">
                   Explore New Designs
                 </a>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 FROM JEWELLERY DESIGNS TO MANUFACTURING (SPLIT BANNER) -->
+      <section class="col-mfg-feature" aria-label="Jewellery Designs to Manufacturing Bridge">
+        <div class="col-mfg-grid">
+          <!-- Left: Goldsmith Workbench Photography -->
+          <div class="col-mfg-photo-wrap">
+            <img src="/images/figma_downloaded/img_0be8.png"
+                 alt="Artisan jeweler at workbench setting gemstones and crafting jewellery"
+                 class="col-mfg-photo"
+                 loading="lazy">
+          </div>
+
+          <!-- Right: Content Showcase with Floating Necklace -->
+          <div class="col-mfg-content-box">
+            <h2 class="col-mfg-headline">
+              From Jewellery Designs to<br>Manufacturing
+            </h2>
+            <img src="/FigmaImages/image_13.png"
+                 alt="Amethyst and diamond fine collar necklace manufactured by AJC"
+                 class="col-mfg-necklace-img"
+                 loading="lazy">
+            <p class="col-mfg-paragraph">
+              AJC brings jewellery design and manufacturing together to support wholesale sourcing. Discuss your product requirements and explore the possibilities with our team.
+            </p>
+            <a href="#/enquiry?type=custom" class="btn-col-dark-pill">
+              Discuss Your Requirements
+            </a>
           </div>
         </div>
       </section>
@@ -296,6 +289,19 @@ export function renderCollectionsView(queryParams = {}) {
 }
 
 export function setupCollectionsInteractions() {
+  // Bind product cards on Collections/Products editorial page to open quick-view dialog
+  document.querySelectorAll('.col-product-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = card.getAttribute('href') || '';
+      const id = href.replace('#/product/', '');
+      const name = card.querySelector('.col-product-name')?.textContent?.trim();
+      const category = card.querySelector('.col-product-category')?.textContent?.trim();
+      const image = card.querySelector('img')?.getAttribute('src');
+      openProductDialog({ id, name, category, image });
+    });
+  });
+
   // Smooth scroll to collection hash targets if present
   const hash = window.location.hash;
   if (hash.includes('?id=')) {

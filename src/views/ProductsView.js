@@ -18,27 +18,7 @@ export function renderProductsView(queryParams = {}) {
   // If viewing all products without search and not explicitly in raw catalogue mode,
   // display the approved Collections & Design Series editorial design
   if (activeCategory === 'all' && !searchQuery && !isCatalogueView) {
-    return `
-      ${renderCollectionsView(queryParams)}
-      
-      <!-- Supplementary Technical Catalogue Anchor -->
-      <section style="background-color: #FAF8F5; border-top: 1px solid #ECE6DB; padding: 48px 0; text-align: center;">
-        <div class="container" style="max-width: 680px;">
-          <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8C8479; font-weight: 600; display: block; margin-bottom: 8px;">
-            B2B Commercial Assortment
-          </span>
-          <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; color: #1E1B18; margin-bottom: 12px;">
-            Explore Complete Technical Catalogue
-          </h3>
-          <p style="color: #6C665E; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
-            Access our comprehensive manufacturing catalogue with complete product codes, karat specifications, and vacuum casting technical data.
-          </p>
-          <a href="#/products?view=catalogue" class="btn-col-dark-pill">
-            View Filterable SKU Catalogue &rarr;
-          </a>
-        </div>
-      </section>
-    `;
+    return renderCollectionsView(queryParams);
   }
 
   // Filter products for category or search or catalogue mode

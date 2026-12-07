@@ -13,10 +13,11 @@ export function renderHeader(currentRoute = "") {
   const isInvestors = currentRoute.startsWith("/investors");
   const isContact = currentRoute.startsWith("/contact");
 
-  const isHome = currentRoute === "/" || currentRoute === "";
+  const isEnquiry = currentRoute.startsWith("/enquiry");
+  const useGlassHeader = currentRoute === "/" || currentRoute === "" || isProducts || isCollections || isContact || isEnquiry;
 
   return `
-    <header class="site-header ${isHome ? 'home-header-glass' : ''}" id="main-header">
+    <header class="site-header ${useGlassHeader ? 'home-header-glass' : ''}" id="main-header">
       <div class="header-floating-pill">
         <!-- Brand Identity -->
         <a href="#/" class="brand-identity" aria-label="AJC Jewel Manufacturers Limited Home">

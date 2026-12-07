@@ -18,6 +18,7 @@ import { COMPANY_INFO, CATEGORIES, COLLECTIONS, MILESTONES, PRODUCTS } from '../
 import { renderAtAGlance, setupAtAGlanceCarousel } from '../components/AtAGlance.js';
 import { renderMarketSnapshot, renderMarketPill, setupMarketPillDemo } from '../components/MarketSnapshot.js';
 import { renderProductCard } from '../components/ProductCard.js';
+import { openProductDialog } from '../components/ProductModal.js';
 
 export function renderHomeView() {
   // Manufacturing 5-stage conceptual process sequence per Section 8
@@ -329,14 +330,14 @@ export function renderHomeView() {
     const detailUrl = `#/product/${item.id}`;
     const enquiryUrl = `#/enquiry?product=${encodeURIComponent(item.code)}&category=${encodeURIComponent(item.categoryName)}&name=${encodeURIComponent(item.name)}`;
     return `
-                <article class="home-product-card-ref" data-detail-url="${detailUrl}" tabindex="0">
+                <article class="home-product-card-ref" data-product-id="${item.id}" data-product-name="${item.name}" data-product-category="${item.categoryName}" data-product-img="${item.displayImg}" tabindex="0">
                   <span class="home-product-ribbon">${item.ribbon}</span>
-                  <a href="${detailUrl}" class="home-product-img-box" aria-label="View ${item.name}">
+                  <div class="home-product-img-box" aria-label="Preview ${item.name}">
                     <img src="${item.displayImg}" alt="${item.name} - ${item.categoryName}" loading="lazy">
-                  </a>
+                  </div>
                   <span class="home-product-cat">${item.categoryName}</span>
                   <h3 class="home-product-name">
-                    <a href="${detailUrl}">${item.name}</a>
+                    ${item.name}
                   </h3>
                   <p class="home-product-desc">${item.description}</p>
                   <div class="home-product-btns single">
@@ -657,13 +658,13 @@ export function renderHomeView() {
         <div class="container">
           <div class="home-cta-mosaic-container">
             <!-- Left Column: Tall rounded card (Model with heart necklace) -->
-            <div class="mosaic-col">
+            <div class="mosaic-col mosaic-col-left">
               <div class="mosaic-card-wrap tall-left">
                 <img src="/images/cta_mosaic_left.png" alt="Fine jewellery collection necklace" loading="lazy">
                 <div class="mosaic-card-action">
                   <a href="#/collections" class="btn-mosaic-pill">Discover Collections</a>
                   <a href="#/collections" class="btn-mosaic-circle" aria-label="View collections">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -675,11 +676,11 @@ export function renderHomeView() {
             <!-- Center Column: 2 stacked cards -->
             <div class="mosaic-col">
               <div class="mosaic-card-wrap mid-card">
-                <img src="/images/cta_mosaic_top.png" alt="Emerald and diamond statement necklace" loading="lazy">
+                <img src="/images/cta_mosaic_top.png" style="object-position: center 15%;" alt="Emerald and diamond statement necklace" loading="lazy">
                 <div class="mosaic-card-action">
                   <a href="#/collections" class="btn-mosaic-pill">Discover Collections</a>
                   <a href="#/collections" class="btn-mosaic-circle" aria-label="View collections">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -692,7 +693,7 @@ export function renderHomeView() {
                 <div class="mosaic-card-action">
                   <a href="#/collections" class="btn-mosaic-pill">Discover Collections</a>
                   <a href="#/collections" class="btn-mosaic-circle" aria-label="View collections">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -705,7 +706,7 @@ export function renderHomeView() {
             <div class="mosaic-col">
               <div class="mosaic-text-block">
                 <h2 class="mosaic-headline">
-                  Looking for a Jewellery <span class="serif-gold-accent">Manufacturing partner???</span>
+                  Looking for a Jewellery <span class="mosaic-gold-bold">Manufacturing partner???</span>
                 </h2>
                 <p class="mosaic-subtext">
                   Discuss wholesale sourcing, custom jewellery or manufacturing requirements with AJC.
@@ -725,7 +726,7 @@ export function renderHomeView() {
                 <div class="mosaic-card-action">
                   <a href="#/collections" class="btn-mosaic-pill">Discover Collections</a>
                   <a href="#/collections" class="btn-mosaic-circle" aria-label="View collections">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
@@ -1037,19 +1038,27 @@ export function setupHomeInteractions() {
     });
   });
 
-  // Product Cards — whole card click navigation (preserving separate Enquire action)
-  document.querySelectorAll('.product-card-figma, .home-product-card-ref').forEach(card => {
+  // Product Cards — open quick-view dialog on click (preserving direct Enquire button)
+  document.querySelectorAll('.home-product-card-ref').forEach(card => {
+    const triggerDialog = () => {
+      openProductDialog({
+        id: card.getAttribute('data-product-id'),
+        name: card.getAttribute('data-product-name'),
+        category: card.getAttribute('data-product-category'),
+        image: card.getAttribute('data-product-img')
+      });
+    };
+
     card.addEventListener('click', (e) => {
-      if (!e.target.closest('a') && !e.target.closest('[data-prevent-card-nav]')) {
-        const url = card.getAttribute('data-detail-url');
-        if (url) window.location.hash = url;
+      if (!e.target.closest('[data-prevent-card-nav]') && !e.target.closest('.btn-pdt-enquire')) {
+        e.preventDefault();
+        triggerDialog();
       }
     });
     card.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
         e.preventDefault();
-        const url = card.getAttribute('data-detail-url');
-        if (url) window.location.hash = url;
+        triggerDialog();
       }
     });
   });

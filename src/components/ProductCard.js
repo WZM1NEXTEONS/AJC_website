@@ -1,3 +1,5 @@
+import { openProductDialog } from './ProductModal.js';
+
 /**
  * Shared Product Card Component - AJC Jewel Manufacturers Limited
  * Editorial, image-led B2B product card inspired by the reference design:
@@ -150,34 +152,29 @@ export function renderProductCard(product, options = {}) {
  * @param {HTMLElement|Document} [container=document]
  */
 export function setupProductCardInteractions(container = document) {
-  const cards = container.querySelectorAll('.product-card-ref');
+  const cards = container.querySelectorAll('.product-card-ref, .product-card-figma');
   cards.forEach(card => {
     if (card.dataset.navBound === 'true') return;
     card.dataset.navBound = 'true';
 
-    card.addEventListener('click', (e) => {
-      // If click target is inside Enquire button or any explicit prevent-nav element
-      if (e.target.closest('[data-prevent-card-nav]')) {
-        return; // Don't navigate to product detail
-      }
+    const openCardDialog = () => {
+      const productId = card.getAttribute('data-product-id');
+      const img = card.querySelector('img')?.getAttribute('src');
+      openProductDialog({ id: productId, image: img });
+    };
 
-      // If clicked on an anchor tag inside the card, standard anchor navigation handles it.
-      // If clicked on card background, image, body, description, padding:
-      if (!e.target.closest('a')) {
-        const detailUrl = card.getAttribute('data-detail-url');
-        if (detailUrl) {
-          window.location.hash = detailUrl;
-        }
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-prevent-card-nav]') || e.target.closest('.product-card-enquire-btn') || e.target.closest('.btn-figma-enquire')) {
+        return;
       }
+      e.preventDefault();
+      openCardDialog();
     });
 
     card.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
         e.preventDefault();
-        const detailUrl = card.getAttribute('data-detail-url');
-        if (detailUrl) {
-          window.location.hash = detailUrl;
-        }
+        openCardDialog();
       }
     });
   });

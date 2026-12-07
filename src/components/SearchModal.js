@@ -3,6 +3,7 @@
  */
 
 import { PRODUCTS, CATEGORIES, INVESTOR_DOCUMENTS } from '../data/content.js';
+import { openProductDialog } from './ProductModal.js';
 
 export function renderSearchModal() {
   return `
@@ -110,13 +111,13 @@ export function setupSearchInteractions() {
       html += `<div class="mono-tag" style="margin: 12px 0 8px 12px;">Products (${matchedProducts.length})</div>`;
       matchedProducts.forEach(p => {
         html += `
-          <a href="#/product/${p.id}" class="search-result-item" onclick="document.getElementById('search-modal-overlay').classList.remove('open')">
+          <button type="button" class="search-result-item search-product-trigger" data-product-id="${p.id}" style="width: 100%; text-align: left;">
             <div>
               <div style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--color-walnut);">${p.name}</div>
               <div style="font-size: 0.8rem; color: var(--color-text-muted);">${p.categoryName} · Code: ${p.code}</div>
             </div>
             <span class="badge badge-gold">Product</span>
-          </a>
+          </button>
         `;
       });
     }
@@ -145,5 +146,13 @@ export function setupSearchInteractions() {
     }
 
     resultsList.innerHTML = html;
+
+    resultsList.querySelectorAll('.search-product-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.getAttribute('data-product-id');
+        closeSearch();
+        if (pid) openProductDialog(pid);
+      });
+    });
   });
 }

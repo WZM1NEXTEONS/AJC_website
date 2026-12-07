@@ -8,10 +8,10 @@ import { renderFooter } from './components/Footer.js';
 import { renderMobileDrawer } from './components/MobileDrawer.js';
 import { renderSearchModal, setupSearchInteractions } from './components/SearchModal.js';
 import { renderDocumentModal, setupDocumentModalListeners } from './components/DocumentModal.js';
+import { renderProductModal, setupProductModalListeners, openProductDialog } from './components/ProductModal.js';
 
 import { renderHomeView, setupHomeInteractions } from './views/HomeView.js';
 import { renderProductsView, setupProductsViewInteractions } from './views/ProductsView.js';
-import { renderProductDetailView, setupProductDetailInteractions } from './views/ProductDetailView.js';
 import { renderCollectionsView, setupCollectionsInteractions } from './views/CollectionsView.js';
 import { setupProductCardInteractions } from './components/ProductCard.js';
 import { renderManufacturingView } from './views/ManufacturingView.js';
@@ -47,10 +47,6 @@ function updateDocumentTitle(path, params) {
   } else if (path === '/products') {
     const cat = params.category ? ` - ${params.category.toUpperCase()}` : '';
     document.title = `Catalogue${cat} | ${baseTitle}`;
-  } else if (path.startsWith('/product/')) {
-    const id = path.replace('/product/', '');
-    const p = PRODUCTS.find(prod => prod.id === id);
-    document.title = p ? `${p.name} (${p.code}) | ${baseTitle}` : `Product Detail | ${baseTitle}`;
   } else if (path === '/collections' || path === '/category' || path === '/categories') {
     document.title = `Collections & Design Series | ${baseTitle}`;
   } else if (path === '/manufacturing') {
@@ -90,6 +86,7 @@ function render() {
       ${renderMobileDrawer()}
       ${renderSearchModal()}
       ${renderDocumentModal()}
+      ${renderProductModal()}
     `;
   }
 
@@ -105,8 +102,9 @@ function render() {
     setupProductsViewInteractions();
   } else if (path.startsWith('/product/')) {
     const productId = path.replace('/product/', '');
-    pageContent.innerHTML = renderProductDetailView(productId);
-    setupProductDetailInteractions();
+    pageContent.innerHTML = renderProductsView({});
+    setupProductsViewInteractions();
+    setTimeout(() => openProductDialog(productId), 40);
   } else if (path === '/collections' || path === '/category' || path === '/categories') {
     pageContent.innerHTML = renderCollectionsView(params);
     setupCollectionsInteractions();
@@ -187,6 +185,7 @@ function setupGlobalInteractions() {
   // Setup modal handlers
   setupSearchInteractions();
   setupDocumentModalListeners();
+  setupProductModalListeners();
 
   // Initialize all product cards in current document
   setupProductCardInteractions();

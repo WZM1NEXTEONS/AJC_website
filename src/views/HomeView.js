@@ -185,13 +185,13 @@ export function renderHomeView() {
                   <img src="/images/figma_cat_ring.png" alt="Fine Gold Rings" loading="lazy">
                 </div>
                 <div class="category-card-bottom">
-                  <div class="category-price-pill">
-                    starting from <span class="price-val">₹1,070.00</span>
-                  </div>
+                  <a href="#/enquiry?category=rings" class="category-price-pill">
+                    Enquire Now
+                  </a>
                   <a href="#/products?category=rings" class="category-arrow-btn" aria-label="Explore Rings category">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                   </a>
                 </div>
@@ -207,13 +207,13 @@ export function renderHomeView() {
                   <img src="/images/figma_cat_pendant.png" alt="Fine Gold Pendants" loading="lazy">
                 </div>
                 <div class="category-card-bottom">
-                  <div class="category-price-pill">
-                    starting from <span class="price-val">₹1,070.00</span>
-                  </div>
+                  <a href="#/enquiry?category=necklaces" class="category-price-pill">
+                    Enquire Now
+                  </a>
                   <a href="#/products?category=necklaces" class="category-arrow-btn" aria-label="Explore Pendants category">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                   </a>
                 </div>
@@ -229,13 +229,13 @@ export function renderHomeView() {
                   <img src="/images/figma_cat_bracelet.png" alt="Fine Gold Bracelets" loading="lazy">
                 </div>
                 <div class="category-card-bottom">
-                  <div class="category-price-pill">
-                    starting from <span class="price-val">₹1,070.00</span>
-                  </div>
+                  <a href="#/enquiry?category=bracelets" class="category-price-pill">
+                    Enquire Now
+                  </a>
                   <a href="#/products?category=bracelets" class="category-arrow-btn" aria-label="Explore Bracelets category">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                   </a>
                 </div>
@@ -326,9 +326,9 @@ export function renderHomeView() {
 
           <div class="home-products-8-grid">
             ${homeJewelleryCards.map(item => {
-              const detailUrl = `#/product/${item.id}`;
-              const enquiryUrl = `#/enquiry?product=${encodeURIComponent(item.code)}&category=${encodeURIComponent(item.categoryName)}&name=${encodeURIComponent(item.name)}`;
-              return `
+    const detailUrl = `#/product/${item.id}`;
+    const enquiryUrl = `#/enquiry?product=${encodeURIComponent(item.code)}&category=${encodeURIComponent(item.categoryName)}&name=${encodeURIComponent(item.name)}`;
+    return `
                 <article class="home-product-card-ref" data-detail-url="${detailUrl}" tabindex="0">
                   <span class="home-product-ribbon">${item.ribbon}</span>
                   <a href="${detailUrl}" class="home-product-img-box" aria-label="View ${item.name}">
@@ -339,13 +339,12 @@ export function renderHomeView() {
                     <a href="${detailUrl}">${item.name}</a>
                   </h3>
                   <p class="home-product-desc">${item.description}</p>
-                  <div class="home-product-btns">
-                    <a href="${detailUrl}" class="btn-pdt-outline">View Details</a>
+                  <div class="home-product-btns single">
                     <a href="${enquiryUrl}" class="btn-pdt-enquire" data-prevent-card-nav="true">Enquire</a>
                   </div>
                 </article>
               `;
-            }).join('')}
+  }).join('')}
           </div>
         </div>
       </section>
@@ -363,9 +362,6 @@ export function renderHomeView() {
                 Explore <span class="serif-gold-accent">Our Collections</span>
               </h2>
             </div>
-            <a href="#/collections" class="btn-view-all-pill">
-              All Collections &rarr;
-            </a>
           </div>
 
           <!-- Top Wide Featured Collection Banner -->
@@ -542,18 +538,8 @@ export function renderHomeView() {
             </h2>
           </div>
 
-          <!-- Cascading Diagonal Milestones Layout -->
+          <!-- 2x2 Grid Milestones Layout -->
           <div class="home-journey-cascade">
-            <!-- Curved connecting SVG lines -->
-            <svg class="home-journey-connector" width="100%" height="1200" fill="none" aria-hidden="true">
-              <!-- From step 1 to step 2 -->
-              <path d="M 105,300 C 105,370 240,280 240,320" stroke="#C5B8A5" stroke-width="1.5" stroke-dasharray="6 6"/>
-              <!-- From step 2 to step 3 -->
-              <path d="M 345,620 C 345,690 420,600 420,640" stroke="#C5B8A5" stroke-width="1.5" stroke-dasharray="6 6"/>
-              <!-- From step 3 to step 4 -->
-              <path d="M 525,940 C 525,1010 600,920 600,960" stroke="#C5B8A5" stroke-width="1.5" stroke-dasharray="6 6"/>
-            </svg>
-
             <!-- Milestone 1: 1999 -->
             <div class="home-journey-step step-1">
               <div class="home-journey-photo-frame">

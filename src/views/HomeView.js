@@ -106,7 +106,7 @@ export function renderHomeView() {
             <img src="/FigmaImages/image_01.png" alt="Precision diamond and jewellery inspection at AJC facility" class="figma-hero-bg-img" loading="eager">
           </div>
           <div class="figma-hero-slide" data-slide-index="1">
-            <img src="/images/figma_hero_ring.png" alt="Precision gold jewellery manufacturing at AJC" class="figma-hero-bg-img" loading="lazy">
+            <img src="/images/home_hero_leopard_banner.jpg" alt="Precision in Every Process. Craftsmanship in Every Detail." class="figma-hero-bg-img figma-hero-bg-img-full" loading="lazy">
           </div>
           <div class="figma-hero-slide" data-slide-index="2">
             <img src="/images/figma_hero_jeweler.png" alt="Master jeweller craftsmanship at AJC workshop" class="figma-hero-bg-img" loading="lazy">
@@ -133,10 +133,10 @@ export function renderHomeView() {
 
             <!-- Approved Action Buttons -->
             <div class="figma-hero-ctas">
-              <a href="#/enquiry" class="btn-figma-hero-primary">
+              <a href="#/enquiry" class="btn-figma-hero-primary" id="hero-primary-cta">
                 Start a Business Enquiry
               </a>
-              <a href="#/contact" class="btn-figma-hero-secondary">
+              <a href="#/contact" class="btn-figma-hero-secondary" id="hero-secondary-cta">
                 Contact AJC
               </a>
             </div>
@@ -903,15 +903,27 @@ export function setupHomeInteractions() {
   const heroSlideData = [
     {
       headline: "A Manufacturing Partner for Your Next Collection.",
-      desc: "Looking for a jewellery manufacturing partner? Connect with AJC to discuss your product range and business requirements."
+      desc: "Looking for a jewellery manufacturing partner? Connect with AJC to discuss your product range and business requirements.",
+      primaryText: "Start a Business Enquiry",
+      primaryHref: "#/enquiry",
+      secondaryText: "Contact AJC",
+      secondaryHref: "#/contact"
     },
     {
-      headline: "Precision Gold Jewellery Manufacturing.",
-      desc: "AJC Jewel Manufacturers Limited is a jewellery manufacturer and B2B supplier based in Malappuram, Kerala, combining in-house CAD, modern manufacturing and skilled craftsmanship."
+      headline: "Precision in Every Process. Craftsmanship in Every Detail.",
+      desc: "AJC Jewel Manufacturers Limited is a jewellery manufacturer and B2B supplier based in Malappuram, Kerala, combining in-house CAD, modern manufacturing and skilled craftsmanship.",
+      primaryText: "Discuss Your Requirements",
+      primaryHref: "#/enquiry",
+      secondaryText: "Explore Our Manufacturing",
+      secondaryHref: "#/manufacturing"
     },
     {
       headline: "From Design to Detail. Precision in Every Stage.",
-      desc: "Discover AJC's in-house CAD capabilities, modern manufacturing facility and skilled craftsmanship behind its jewellery production."
+      desc: "Discover AJC's in-house CAD capabilities, modern manufacturing facility and skilled craftsmanship behind its jewellery production.",
+      primaryText: "Start a Business Enquiry",
+      primaryHref: "#/enquiry",
+      secondaryText: "Contact AJC",
+      secondaryHref: "#/contact"
     }
   ];
 
@@ -922,6 +934,8 @@ export function setupHomeInteractions() {
   const indicatorEls = document.querySelectorAll('.figma-hero-indicator-bar');
   const headlineEl = document.getElementById('hero-headline');
   const descEl = document.getElementById('hero-desc');
+  const primaryCtaEl = document.getElementById('hero-primary-cta');
+  const secondaryCtaEl = document.getElementById('hero-secondary-cta');
   const heroSection = document.getElementById('hero-carousel');
 
   function setSlide(idx) {
@@ -952,6 +966,14 @@ export function setupHomeInteractions() {
       setTimeout(() => {
         headlineEl.textContent = heroSlideData[idx].headline;
         descEl.textContent = heroSlideData[idx].desc;
+        if (primaryCtaEl) {
+          primaryCtaEl.textContent = heroSlideData[idx].primaryText;
+          primaryCtaEl.setAttribute('href', heroSlideData[idx].primaryHref);
+        }
+        if (secondaryCtaEl) {
+          secondaryCtaEl.textContent = heroSlideData[idx].secondaryText;
+          secondaryCtaEl.setAttribute('href', heroSlideData[idx].secondaryHref);
+        }
         headlineEl.style.opacity = '1';
         descEl.style.opacity = '1';
       }, 200);

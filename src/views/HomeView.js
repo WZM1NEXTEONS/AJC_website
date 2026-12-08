@@ -177,7 +177,7 @@ export function renderHomeView() {
           <div class="figma-categories-carousel-wrap">
             <div class="figma-categories-track" id="category-cards-track">
               <!-- Card 1: Rings -->
-              <article class="figma-category-card" data-category-url="#/products?category=rings" tabindex="0" role="article" aria-label="Rings Category">
+              <article class="figma-category-card" data-category-url="#/collections" tabindex="0" role="article" aria-label="Rings Category">
                 <div class="category-card-top">
                   <span class="category-card-label">Categories</span>
                   <h3 class="category-card-heading">Rings</h3>
@@ -189,7 +189,7 @@ export function renderHomeView() {
                   <a href="#/enquiry?category=rings" class="category-price-pill">
                     Enquire Now
                   </a>
-                  <a href="#/products?category=rings" class="category-arrow-btn" aria-label="Explore Rings category">
+                  <a href="#/collections" class="category-arrow-btn" aria-label="Explore Rings collection">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
@@ -199,7 +199,7 @@ export function renderHomeView() {
               </article>
 
               <!-- Card 2: Pendants -->
-              <article class="figma-category-card" data-category-url="#/products?category=necklaces" tabindex="0" role="article" aria-label="Pendants Category">
+              <article class="figma-category-card" data-category-url="#/collections" tabindex="0" role="article" aria-label="Pendants Category">
                 <div class="category-card-top">
                   <span class="category-card-label">Categories</span>
                   <h3 class="category-card-heading">Pendants</h3>
@@ -211,7 +211,7 @@ export function renderHomeView() {
                   <a href="#/enquiry?category=necklaces" class="category-price-pill">
                     Enquire Now
                   </a>
-                  <a href="#/products?category=necklaces" class="category-arrow-btn" aria-label="Explore Pendants category">
+                  <a href="#/collections" class="category-arrow-btn" aria-label="Explore Pendants collection">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
@@ -221,7 +221,7 @@ export function renderHomeView() {
               </article>
 
               <!-- Card 3: Bracelets -->
-              <article class="figma-category-card" data-category-url="#/products?category=bracelets" tabindex="0" role="article" aria-label="Bracelets Category">
+              <article class="figma-category-card" data-category-url="#/collections" tabindex="0" role="article" aria-label="Bracelets Category">
                 <div class="category-card-top">
                   <span class="category-card-label">Categories</span>
                   <h3 class="category-card-heading">Bracelets</h3>
@@ -233,7 +233,7 @@ export function renderHomeView() {
                   <a href="#/enquiry?category=bracelets" class="category-price-pill">
                     Enquire Now
                   </a>
-                  <a href="#/products?category=bracelets" class="category-arrow-btn" aria-label="Explore Bracelets category">
+                  <a href="#/collections" class="category-arrow-btn" aria-label="Explore Bracelets collection">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
                       <polyline points="12 5 19 12 12 19"></polyline>
@@ -320,7 +320,7 @@ export function renderHomeView() {
                 Explore <span class="serif-gold-accent">Our Jewellery</span>
               </h2>
             </div>
-            <a href="#/products?view=catalogue" class="btn-view-all-pill">
+            <a href="#/collections" class="btn-view-all-pill">
               View All &rarr;
             </a>
           </div>

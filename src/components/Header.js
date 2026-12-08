@@ -6,7 +6,7 @@
  */
 
 export function renderHeader(currentRoute = "") {
-  const isProducts = currentRoute.startsWith("/products") || currentRoute.startsWith("/product/");
+  const isHome = currentRoute === "/" || currentRoute === "";
   const isCollections = currentRoute.startsWith("/collections") || currentRoute.startsWith("/category") || currentRoute.startsWith("/categories");
   const isManufacturing = currentRoute.startsWith("/manufacturing");
   const isAbout = currentRoute.startsWith("/about");
@@ -14,7 +14,7 @@ export function renderHeader(currentRoute = "") {
   const isContact = currentRoute.startsWith("/contact");
 
   const isEnquiry = currentRoute.startsWith("/enquiry");
-  const useGlassHeader = currentRoute === "/" || currentRoute === "" || isProducts || isCollections || isContact || isEnquiry;
+  const useGlassHeader = isHome || isCollections || isAbout || isContact || isEnquiry;
 
   return `
     <header class="site-header ${useGlassHeader ? 'home-header-glass' : ''}" id="main-header">
@@ -26,8 +26,8 @@ export function renderHeader(currentRoute = "") {
 
         <!-- Primary Navigation from Figma Specification -->
         <nav class="desktop-nav-ref" aria-label="Main Navigation">
-          <a href="#/products" class="nav-item-ref ${isProducts ? 'active' : ''}">
-            Products
+          <a href="#/" class="nav-item-ref ${isHome ? 'active' : ''}">
+            Home
           </a>
           <a href="#/collections" class="nav-item-ref ${isCollections ? 'active' : ''}">
             Collections

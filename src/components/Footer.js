@@ -33,25 +33,7 @@ export function renderFooter() {
             </div>
           </div>
 
-          <!-- FOOTER GROUP 1: PRODUCTS -->
-          <div>
-            <h4 class="footer-heading-ref">
-              Products
-            </h4>
-            <ul class="footer-nav-list-ref">
-              <li><a href="#/products">All Products</a></li>
-              <li><a href="#/products?category=rings">Rings</a></li>
-              <li><a href="#/products?category=earrings">Earrings</a></li>
-              <li><a href="#/products?category=necklaces">Necklaces</a></li>
-              <li><a href="#/products?category=bracelets">Bracelets</a></li>
-              <li><a href="#/products?category=bangles">Bangles</a></li>
-              <li><a href="#/products?category=anklets">Anklets</a></li>
-              <li><a href="#/products?category=nose-pins">Nose Pins</a></li>
-              <li><a href="#/products?category=name-jewellery">Name Jewellery</a></li>
-            </ul>
-          </div>
-
-          <!-- FOOTER GROUP 2: COLLECTIONS -->
+          <!-- FOOTER GROUP 1: COLLECTIONS -->
           <div>
             <h4 class="footer-heading-ref">
               Collections

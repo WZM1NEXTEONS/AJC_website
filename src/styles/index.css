@@ -2964,7 +2964,7 @@ ol {
 
 .footer-grid-ref {
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
   gap: 32px;
   padding-bottom: 48px;
   border-bottom: 1px solid var(--color-dark-border);
@@ -6453,5 +6453,590 @@ ol {
   .enq-light-field.full,
   .enq-light-submit.full {
     grid-column: span 1;
+  }
+}
+
+
+/* ==========================================================================
+   ABOUT US PAGE — EDITORIAL LIGHT DESIGN (.page-about-editorial)
+   ========================================================================== */
+
+.page-about-editorial {
+  background-color: #FFFFFF;
+  color: #1B1917;
+}
+
+/* 01. Hero Section */
+.about-ed-hero {
+  position: relative;
+  margin-top: -92px;
+  min-height: 540px;
+  padding: 156px 0 96px;
+  background-color: #292420;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.about-ed-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.about-ed-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 20, 17, 0.90) 0%,
+    rgba(28, 24, 20, 0.72) 38%,
+    rgba(28, 24, 20, 0.22) 68%,
+    rgba(28, 24, 20, 0.08) 100%
+  );
+  z-index: 2;
+}
+
+.about-ed-hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.78) 72%,
+    #FFFFFF 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.about-ed-hero-container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+.about-ed-hero-content {
+  max-width: 540px;
+  color: #FFFFFF;
+}
+
+.about-ed-hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 18px 0;
+}
+
+.about-ed-hero-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.64;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 28px 0;
+  max-width: 500px;
+}
+
+.about-ed-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-ed-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: #1D1A17;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-ed-hero-btn:hover {
+  background-color: #F6F1EA;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.about-ed-hero-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.about-ed-meta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-ed-meta-company {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.35;
+}
+
+.about-ed-meta-sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.4;
+}
+
+.about-ed-meta-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-ed-meta-link:hover {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* Shared Section Rhythm & Typography */
+.about-ed-section {
+  padding: 64px 0;
+  background-color: #FFFFFF;
+}
+
+.about-ed-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6B655E;
+  margin-bottom: 14px;
+}
+
+.about-ed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #D48C3B;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.about-ed-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1B1917;
+  margin: 0 0 18px 0;
+}
+
+.about-ed-heading .serif-gold-accent {
+  font-family: var(--font-serif);
+  color: #8B6F47;
+  font-weight: 400;
+}
+
+.about-ed-header-block {
+  max-width: 680px;
+}
+
+.about-ed-sub {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #5C5751;
+  margin: 0;
+}
+
+/* 02. Company Overview */
+.about-ed-overview {
+  padding-top: 32px;
+}
+
+.about-ed-overview-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-ed-body {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: #57524C;
+  margin: 0 0 16px 0;
+}
+
+.about-ed-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.about-ed-metric-card {
+  background-color: #FAF6F0;
+  border: 1px solid #F0E8DC;
+  border-radius: 12px;
+  padding: 18px 16px;
+}
+
+.about-ed-metric-val {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #1B1917;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+.about-ed-metric-label {
+  font-size: 0.78rem;
+  color: #726C65;
+  line-height: 1.4;
+}
+
+.about-ed-showroom-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(24, 18, 12, 0.08);
+  aspect-ratio: 16 / 10.6;
+  background-color: #1B1612;
+}
+
+.about-ed-showroom-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 03. Our Journey (3 + 1 Bento Grid) */
+.about-ed-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.about-ed-journey-card {
+  background-color: #FAF6F0;
+  border: 1px solid #F1EAE0;
+  border-radius: 14px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-ed-journey-card-wide {
+  grid-column: 1 / -1;
+}
+
+.about-ed-journey-year {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #7C6344;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.about-ed-journey-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1B1917;
+  margin: 0 0 4px 0;
+}
+
+.about-ed-journey-desc {
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: #615B54;
+  margin: 0;
+  max-width: 680px;
+}
+
+/* 04. Core Principles / Leadership (Staggered 2-Column) */
+.about-ed-leaders-stagger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 390px));
+  justify-content: center;
+  gap: 56px;
+  margin-top: 48px;
+  align-items: start;
+}
+
+.about-ed-leader-card-offset {
+  margin-top: 132px;
+}
+
+.about-ed-leader-visual {
+  position: relative;
+  background-color: #FAF6F0;
+  border-radius: 16px;
+  height: 390px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.about-ed-leader-tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  max-width: 175px;
+}
+
+.about-ed-leader-tag-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1B1917;
+  margin-bottom: 4px;
+}
+
+.about-ed-leader-tag-role {
+  font-size: 0.74rem;
+  color: #777068;
+}
+
+.about-ed-leader-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.about-ed-leader-img-founder {
+  height: 92%;
+  width: auto;
+  max-width: 74%;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+.about-ed-leader-img-cofounder {
+  height: 92%;
+  width: auto;
+  max-width: 66%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: multiply;
+}
+
+.about-ed-leader-name {
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: #1B1917;
+  margin: 0 0 12px 0;
+}
+
+.about-ed-leader-bio {
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #615B54;
+  margin: 0;
+  max-width: 345px;
+}
+
+/* 05. What Guides Us (Principles & 4-Column Values) */
+.about-ed-principles {
+  padding-bottom: 96px;
+}
+
+.about-ed-principles-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.about-ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 28px;
+  border-radius: 9999px;
+  background-color: #62513B;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  min-width: 210px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-ed-btn-primary:hover {
+  background-color: #4F402E;
+  transform: translateY(-1px);
+}
+
+.about-ed-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 28px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: #3D362E;
+  border: 1px solid #E5DDD2;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  min-width: 210px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-ed-btn-secondary:hover {
+  border-color: #B8A48A;
+  background-color: #FAF6F0;
+  transform: translateY(-1px);
+}
+
+.about-ed-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.about-ed-value-card {
+  background-color: #FAF6F0;
+  border: 1px solid #F1EAE0;
+  border-radius: 14px;
+  padding: 26px 22px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-ed-value-num {
+  font-size: 0.78rem;
+  color: #7C6F60;
+  margin-bottom: 10px;
+}
+
+.about-ed-value-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1B1917;
+  margin: 0 0 12px 0;
+}
+
+.about-ed-value-desc {
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: #615B54;
+  margin: 0;
+}
+
+/* Responsive Breakpoints for About Us Editorial Page */
+@media (max-width: 1024px) {
+  .about-ed-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-ed-journey-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-ed-leaders-stagger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .about-ed-leader-card-offset {
+    margin-top: 84px;
+  }
+
+  .about-ed-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-ed-hero {
+    min-height: 480px;
+    padding: 136px 0 80px;
+  }
+
+  .about-ed-hero-bg {
+    background-position: 72% center;
+  }
+
+  .about-ed-hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(24, 20, 17, 0.92) 0%,
+      rgba(28, 24, 20, 0.80) 58%,
+      rgba(28, 24, 20, 0.45) 100%
+    );
+  }
+
+  .about-ed-section {
+    padding: 48px 0;
+  }
+
+  .about-ed-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-ed-leaders-stagger {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 44px;
+  }
+
+  .about-ed-leader-card-offset {
+    margin-top: 0;
+  }
+
+  .about-ed-values-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-ed-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .about-ed-leader-visual {
+    height: 340px;
+  }
+
+  .about-ed-btn-primary,
+  .about-ed-btn-secondary {
+    width: 100%;
+    min-width: 0;
   }
 }

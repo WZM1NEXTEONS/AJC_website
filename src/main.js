@@ -11,7 +11,6 @@ import { renderDocumentModal, setupDocumentModalListeners } from './components/D
 import { renderProductModal, setupProductModalListeners, openProductDialog } from './components/ProductModal.js';
 
 import { renderHomeView, setupHomeInteractions } from './views/HomeView.js';
-import { renderProductsView, setupProductsViewInteractions } from './views/ProductsView.js';
 import { renderCollectionsView, setupCollectionsInteractions } from './views/CollectionsView.js';
 import { setupProductCardInteractions } from './components/ProductCard.js';
 import { renderManufacturingView } from './views/ManufacturingView.js';
@@ -44,9 +43,6 @@ function updateDocumentTitle(path, params) {
   const baseTitle = "AJC Jewel Manufacturers Limited";
   if (path === '/') {
     document.title = `${baseTitle} | Fine Jewellery Manufacturing & B2B Supply`;
-  } else if (path === '/products') {
-    const cat = params.category ? ` - ${params.category.toUpperCase()}` : '';
-    document.title = `Catalogue${cat} | ${baseTitle}`;
   } else if (path === '/collections' || path === '/category' || path === '/categories') {
     document.title = `Collections & Design Series | ${baseTitle}`;
   } else if (path === '/manufacturing') {
@@ -97,13 +93,10 @@ function render() {
   if (path === '/' || path === '') {
     pageContent.innerHTML = renderHomeView();
     setupHomeInteractions();
-  } else if (path === '/products') {
-    pageContent.innerHTML = renderProductsView(params);
-    setupProductsViewInteractions();
   } else if (path.startsWith('/product/')) {
     const productId = path.replace('/product/', '');
-    pageContent.innerHTML = renderProductsView({});
-    setupProductsViewInteractions();
+    pageContent.innerHTML = renderCollectionsView({});
+    setupCollectionsInteractions();
     setTimeout(() => openProductDialog(productId), 40);
   } else if (path === '/collections' || path === '/category' || path === '/categories') {
     pageContent.innerHTML = renderCollectionsView(params);

@@ -55,7 +55,7 @@ export function renderCollectionsView(queryParams = {}) {
                 Featured <em>Collections</em>
               </h2>
             </div>
-            <a href="#/products?category=earrings" class="btn-col-view-all">View All</a>
+            <a href="#/enquiry?type=wholesale&category=featured" class="btn-col-view-all">View All</a>
           </div>
 
           <div class="col-tri-grid">
@@ -65,7 +65,7 @@ export function renderCollectionsView(queryParams = {}) {
                 <p class="col-editorial-text">
                   Explore selected designs from AJC's jewellery range to find styles suited to your retail assortment.
                 </p>
-                <a href="#/products?category=earrings" class="btn-col-pill-white">
+                <a href="#/enquiry?type=wholesale&category=featured" class="btn-col-pill-white">
                   Explore Featured Designs
                 </a>
               </div>
@@ -108,7 +108,7 @@ export function renderCollectionsView(queryParams = {}) {
                 Explore <em>What's New</em>
               </h2>
             </div>
-            <a href="#/products?category=bangles" class="btn-col-view-all">View All</a>
+            <a href="#/enquiry?type=wholesale&category=new-designs" class="btn-col-view-all">View All</a>
           </div>
 
           <div class="col-tri-grid reversed">
@@ -140,7 +140,7 @@ export function renderCollectionsView(queryParams = {}) {
                 <p class="col-editorial-text">
                   Explore new additions to the range and find designs to consider for your next wholesale selection.
                 </p>
-                <a href="#/products?category=bracelets" class="btn-col-pill-white">
+                <a href="#/enquiry?type=wholesale&category=new-designs" class="btn-col-pill-white">
                   Explore New Designs
                 </a>
               </div>
@@ -161,7 +161,7 @@ export function renderCollectionsView(queryParams = {}) {
                 Name <em>Jewellery</em>
               </h2>
             </div>
-            <a href="#/products?category=name-jewellery" class="btn-col-view-all">View All</a>
+            <a href="#/enquiry?type=custom&category=name-jewellery" class="btn-col-view-all">View All</a>
           </div>
 
           <div class="col-tri-grid">
@@ -171,7 +171,7 @@ export function renderCollectionsView(queryParams = {}) {
                 <p class="col-editorial-text">
                   Explore name jewellery designs created around personalised lettering and individual expression
                 </p>
-                <a href="#/products?category=name-jewellery" class="btn-col-pill-white">
+                <a href="#/enquiry?type=custom&category=name-jewellery" class="btn-col-pill-white">
                   View Name Jewellery Designs
                 </a>
               </div>
@@ -214,7 +214,7 @@ export function renderCollectionsView(queryParams = {}) {
                 Other <em>Collections</em>
               </h2>
             </div>
-            <a href="#/products?view=catalogue" class="btn-col-view-all">View All</a>
+            <a href="#/enquiry?type=wholesale" class="btn-col-view-all">View All</a>
           </div>
 
           <div class="col-tri-grid reversed">
@@ -246,7 +246,7 @@ export function renderCollectionsView(queryParams = {}) {
                 <p class="col-editorial-text">
                   Browse additional designs across AJC's jewellery range. Connect with our team to identify products that align with your retail assortment and wholesale requirements.
                 </p>
-                <a href="#/products?view=catalogue" class="btn-col-pill-white">
+                <a href="#/enquiry?type=wholesale" class="btn-col-pill-white">
                   Explore New Designs
                 </a>
               </div>

@@ -26,8 +26,7 @@ export function renderMobileDrawer() {
 
       <nav class="drawer-nav">
         <a href="#/" class="drawer-link drawer-nav-item">Home</a>
-        <a href="#/products" class="drawer-link drawer-nav-item">Products & Catalogue</a>
-        <a href="#/collections" class="drawer-link drawer-nav-item">Featured Collections</a>
+        <a href="#/collections" class="drawer-link drawer-nav-item">Collections</a>
         <a href="#/manufacturing" class="drawer-link drawer-nav-item">Manufacturing Capabilities</a>
         <a href="#/about" class="drawer-link drawer-nav-item">About AJC</a>
         <a href="#/investors" class="drawer-link drawer-nav-item">Investor Relations</a>

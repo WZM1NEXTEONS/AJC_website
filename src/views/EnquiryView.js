@@ -146,7 +146,7 @@ export function renderEnquiryView(queryParams = {}) {
                   Thank you for connecting with ${COMPANY_INFO.name}. Your trade reference number is <strong id="success-reference-id">AJC-B2B-84920</strong>. Our commercial production team will review your requirements and reach out within 1 business day.
                 </p>
                 <div class="enq-success-actions">
-                  <a href="#/products" class="btn-enq-submit-brown" style="width: auto; padding: 12px 28px;">Explore More Products &rarr;</a>
+                  <a href="#/collections" class="btn-enq-submit-brown" style="width: auto; padding: 12px 28px;">Explore Collections &rarr;</a>
                   <button type="button" class="btn-view-all-pill" id="btn-submit-another">Submit Another Enquiry</button>
                 </div>
               </div>

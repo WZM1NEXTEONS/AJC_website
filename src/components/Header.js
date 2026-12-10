@@ -14,7 +14,7 @@ export function renderHeader(currentRoute = "") {
   const isContact = currentRoute.startsWith("/contact");
 
   const isEnquiry = currentRoute.startsWith("/enquiry");
-  const useGlassHeader = isHome || isCollections || isAbout || isContact || isEnquiry;
+  const useGlassHeader = isHome || isCollections || isManufacturing || isAbout || isInvestors || isContact || isEnquiry;
 
   return `
     <header class="site-header ${useGlassHeader ? 'home-header-glass' : ''}" id="main-header">

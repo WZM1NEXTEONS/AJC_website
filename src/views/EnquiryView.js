@@ -135,19 +135,42 @@ export function renderEnquiryView(queryParams = {}) {
             <!-- Simulated Success State Container -->
             <div id="enquiry-success-container" style="display: none;">
               <div class="enq-success-card">
-                <div class="enq-success-check" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
+                <div class="enq-success-badge" aria-hidden="true">
+                  <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="enqBadgeFill" cx="42%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#8A745A"/>
+                        <stop offset="48%" stop-color="#624F3B"/>
+                        <stop offset="88%" stop-color="#4A3A2A"/>
+                        <stop offset="100%" stop-color="#3C2E20"/>
+                      </radialGradient>
+                      <linearGradient id="enqBadgeRim" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+                        <stop offset="40%" stop-color="rgba(255,255,255,0.12)"/>
+                        <stop offset="100%" stop-color="rgba(255,255,255,0.35)"/>
+                      </linearGradient>
+                      <linearGradient id="enqCheckGrad" x1="36" y1="36" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="100%" stop-color="#E7E1D9"/>
+                      </linearGradient>
+                      <filter id="enqCheckShadow" x="24" y="28" width="72" height="68" filterUnits="userSpaceOnUse">
+                        <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#221910" flood-opacity="0.45"/>
+                      </filter>
+                    </defs>
+                    <circle cx="60" cy="60" r="54" fill="url(#enqBadgeFill)"/>
+                    <circle cx="60" cy="60" r="51.5" stroke="url(#enqBadgeRim)" stroke-width="2.5"/>
+                    <path d="M26 38C35 20 55 12 76 16" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M39 62.5L53 76.5L83 44.5" stroke="url(#enqCheckGrad)" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter" filter="url(#enqCheckShadow)"/>
                   </svg>
                 </div>
-                <span class="mono-tag" style="color: #2D6A3E;">ENQUIRY TRANSMITTED</span>
-                <h2>Trade Enquiry Successfully Received</h2>
-                <p>
-                  Thank you for connecting with ${COMPANY_INFO.name}. Your trade reference number is <strong id="success-reference-id">AJC-B2B-84920</strong>. Our commercial production team will review your requirements and reach out within 1 business day.
+                <h2 class="enq-success-title">Enquiry Successfully Submitted</h2>
+                <p class="enq-success-desc">
+                  Thank you for your interest in partnering with us. Our team will review your business requirements and get in touch with you shortly.
                 </p>
+                <span id="success-reference-id" style="display: none;">AJC-B2B-84920</span>
                 <div class="enq-success-actions">
-                  <a href="#/collections" class="btn-enq-submit-brown" style="width: auto; padding: 12px 28px;">Explore Collections &rarr;</a>
-                  <button type="button" class="btn-view-all-pill" id="btn-submit-another">Submit Another Enquiry</button>
+                  <a href="#/collections" class="enq-success-btn-primary">Explore collection</a>
+                  <button type="button" class="enq-success-btn-outline" id="btn-submit-another">Submit another enquiry</button>
                 </div>
               </div>
             </div>
@@ -230,12 +253,14 @@ export function setupEnquiryFormInteractions() {
 
     formContainer.style.display = 'none';
     successContainer.style.display = 'block';
+    successContainer.closest('.enq-light-card')?.classList.add('is-success-state');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   submitAnotherBtn?.addEventListener('click', () => {
     form.reset();
     successContainer.style.display = 'none';
+    successContainer.closest('.enq-light-card')?.classList.remove('is-success-state');
     formContainer.style.display = 'block';
   });
 }

@@ -1999,26 +1999,40 @@ ol {
   user-select: none;
 }
 
-/* Luxury edge gradient masks for smooth fade in/out */
+/* Luxury edge gradient masks for smooth natural fade into white background */
 .section-at-a-glance::before,
 .section-at-a-glance::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 80px;
+  width: clamp(64px, 10vw, 140px);
   z-index: 3;
   pointer-events: none;
 }
 
 .section-at-a-glance::before {
   left: 0;
-  background: linear-gradient(90deg, #0C0C0C 0%, rgba(12, 12, 12, 0) 100%);
+  background: linear-gradient(
+    90deg,
+    #FFFFFF 0%,
+    rgba(255, 255, 255, 0.92) 22%,
+    rgba(255, 255, 255, 0.58) 54%,
+    rgba(255, 255, 255, 0.18) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
 }
 
 .section-at-a-glance::after {
   right: 0;
-  background: linear-gradient(270deg, #0C0C0C 0%, rgba(12, 12, 12, 0) 100%);
+  background: linear-gradient(
+    270deg,
+    #FFFFFF 0%,
+    rgba(255, 255, 255, 0.92) 22%,
+    rgba(255, 255, 255, 0.58) 54%,
+    rgba(255, 255, 255, 0.18) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
 }
 
 .at-a-glance-link {
